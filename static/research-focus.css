@@ -89,8 +89,7 @@
 }
 
 .theme-river-stream {
-  stroke: rgba(255, 255, 255, 0.86);
-  stroke-width: 1;
+  stroke: none;
   transition: opacity 140ms ease;
 }
 
