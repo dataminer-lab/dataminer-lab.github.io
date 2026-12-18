@@ -83,6 +83,26 @@
     return `${top} ${bottom} Z`;
   }
 
+  function colorWithOpacity(hexColor, opacity) {
+    const normalized = String(hexColor || "").replace("#", "");
+    const value =
+      normalized.length === 3
+        ? normalized
+            .split("")
+            .map((character) => character + character)
+            .join("")
+        : normalized;
+
+    if (!/^[0-9a-f]{6}$/i.test(value)) {
+      return `rgba(170, 170, 170, ${opacity})`;
+    }
+
+    const red = parseInt(value.slice(0, 2), 16);
+    const green = parseInt(value.slice(2, 4), 16);
+    const blue = parseInt(value.slice(4, 6), 16);
+    return `rgba(${red}, ${green}, ${blue}, ${opacity})`;
+  }
+
   function draw(data) {
     const years = data.years.map(Number);
     const themes = data.themes.filter(
@@ -126,7 +146,6 @@
       )
     );
     const maximumTotal = Math.max(...totals, 1);
-
     const layers = themes.map(() =>
       years.map(() => ({ lower: 0, upper: 0 }))
     );
@@ -167,11 +186,39 @@
         `${years[years.length - 1]}`
     });
 
+    const gradientDefinitions = createSvgElement("defs");
     const streamGroup = createSvgElement("g", {
       "aria-hidden": "true"
     });
 
     const streamPaths = layers.map((layer, themeIndex) => {
+      const gradientId = `theme-river-gradient-${themeIndex}`;
+      const gradient = createSvgElement("linearGradient", {
+        id: gradientId,
+        x1: "0%",
+        y1: "0%",
+        x2: "0%",
+        y2: "100%"
+      });
+
+      [
+        ["0%", 0.72],
+        ["48%", 0.94],
+        ["100%", 0.72]
+      ].forEach(([offset, opacity]) => {
+        gradient.append(
+          createSvgElement("stop", {
+            offset,
+            "stop-color": colorWithOpacity(
+              themes[themeIndex].color,
+              opacity
+            )
+          })
+        );
+      });
+
+      gradientDefinitions.append(gradient);
+
       const topPoints = layer.map((point, yearIndex) => ({
         x: xScale(yearIndex),
         y: yScale(point.upper)
@@ -184,7 +231,7 @@
 
       const path = createSvgElement("path", {
         class: "theme-river-stream",
-        fill: themes[themeIndex].color,
+        fill: `url(#${gradientId})`,
         d: createStreamPath(topPoints, bottomPoints)
       });
 
@@ -192,7 +239,7 @@
       return path;
     });
 
-    svg.append(streamGroup);
+    svg.append(gradientDefinitions, streamGroup);
 
     const axisGroup = createSvgElement("g", {
       class: "theme-river-axis",
@@ -305,7 +352,6 @@
         0,
         Number(theme.values[yearIndex]) || 0
       );
-
       const guideX = xScale(yearIndex);
 
       guide.setAttribute("x1", guideX);
