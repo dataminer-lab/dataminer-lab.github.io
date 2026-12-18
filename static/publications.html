@@ -10,8 +10,10 @@
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="../landing.css?v=6" />
 <link rel="stylesheet" href="publications-page.css?v=6" />
+<link rel="stylesheet" href="research-focus.css?v=1" />
 
 <script src="publications-page.js?v=2" defer></script>
+<script src="research-focus.js?v=1" defer></script>
 </head>
 
 <body class="publications-page">
@@ -45,6 +47,52 @@
 </div>
 
   <main id="main" class="publications-main">
+  <section class="research-focus" aria-labelledby="research-focus-title">
+    <header class="research-focus-header">
+      <div>
+        <p class="research-focus-eyebrow">RESEARCH LANDSCAPE</p>
+        <h2 id="research-focus-title">Research Focus Over Time</h2>
+      </div>
+      <p class="research-focus-period">2024–2026</p>
+    </header>
+
+    <p class="research-focus-description">
+      The width of each stream reflects the relative emphasis of a research
+      keyword across the group’s publications.
+    </p>
+
+    <div class="research-focus-chart-wrap">
+      <div
+        class="research-focus-chart"
+        id="research-focus-chart"
+        role="img"
+        aria-label="Theme river showing the changing emphasis of research keywords from 2024 to 2026"
+      >
+        <p class="research-focus-status">Loading research landscape…</p>
+      </div>
+
+      <div
+        class="research-focus-tooltip"
+        id="research-focus-tooltip"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+    </div>
+
+    <div
+      class="research-focus-legend"
+      id="research-focus-legend"
+      aria-label="Research themes"
+    ></div>
+
+    <p class="research-focus-note">
+      Weights are curated from publication titles and author keywords. They
+      show changing research emphasis and are not bibliometric counts.
+    </p>
+  </section>
+
+  <div id="publication-years">
     <section
       class="publications-year-section"
       aria-labelledby="publication-year-2026"
@@ -64,8 +112,8 @@
         <p class="publication-empty">Loading publications...</p>
       </div>
     </section>
-   </main>
-
+  </div>
+</main>
   <footer class="site-footer">
   <div>
     <strong>VIS Group</strong>
