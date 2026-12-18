@@ -1,0 +1,53 @@
+{
+  "years": [2024, 2025, 2026],
+  "themes": [
+    {
+      "id": "visualization",
+      "label": "Visualization & Graph Exploration",
+      "color": "#9e2f3b",
+      "values": [3, 2, 2]
+    },
+    {
+      "id": "energy",
+      "label": "Energy & Buildings",
+      "color": "#3d7ea6",
+      "values": [3, 1, 4]
+    },
+    {
+      "id": "interactive-clustering",
+      "label": "Interactive Clustering",
+      "color": "#d98c2b",
+      "values": [3, 3, 1]
+    },
+    {
+      "id": "metric-learning",
+      "label": "Metric Learning",
+      "color": "#45876a",
+      "values": [2, 2, 0]
+    },
+    {
+      "id": "gnn",
+      "label": "Graph Neural Networks",
+      "color": "#7d5ba6",
+      "values": [1, 3, 2]
+    },
+    {
+      "id": "llm",
+      "label": "Large Language Models",
+      "color": "#c65b7c",
+      "values": [0, 3, 1]
+    },
+    {
+      "id": "data-pruning",
+      "label": "Data Pruning",
+      "color": "#5b6f9e",
+      "values": [0, 2, 0]
+    },
+    {
+      "id": "mixture-of-experts",
+      "label": "Mixture of Experts",
+      "color": "#b27a42",
+      "values": [0, 0, 2]
+    }
+  ]
+}
