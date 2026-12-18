@@ -1,6 +1,6 @@
 "use strict";
 
-const publicationYears = document.querySelector(".publications-main");
+const publicationYears = document.querySelector("#publication-years");
 
 function makeElement(tag, className, text) {
   const element = document.createElement(tag);
