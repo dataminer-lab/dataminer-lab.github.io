@@ -2,51 +2,115 @@
   "years": [2024, 2025, 2026],
   "themes": [
     {
-      "id": "visualization",
-      "label": "Visualization & Graph Exploration",
+      "id": "topology-aware-layout",
+      "label": "Topology-Aware Layout",
+      "shortLabel": "Topology Layout",
       "color": "#4f80c4",
+      "values": [3, 1, 0]
+    },
+    {
+      "id": "graph-drawing",
+      "label": "Graph Drawing",
+      "shortLabel": "Graph Drawing",
+      "color": "#6b9ddd",
+      "values": [3, 0, 0]
+    },
+    {
+      "id": "graph-exploration",
+      "label": "Interactive Graph Exploration",
+      "shortLabel": "Graph Exploration",
+      "color": "#84b1e4",
+      "values": [3, 1, 2]
+    },
+    {
+      "id": "visualization",
+      "label": "Visualization & Visual Analytics",
+      "shortLabel": "Visual Analytics",
+      "color": "#e47778",
       "values": [3, 2, 2]
     },
     {
       "id": "energy",
       "label": "Energy & Buildings",
-      "color": "#e47778",
+      "shortLabel": "Energy & Buildings",
+      "color": "#d66d62",
       "values": [3, 1, 4]
+    },
+    {
+      "id": "hvac",
+      "label": "HVAC Anomaly Detection",
+      "shortLabel": "HVAC Anomaly",
+      "color": "#e29368",
+      "values": [0, 0, 3]
     },
     {
       "id": "interactive-clustering",
       "label": "Interactive Clustering",
+      "shortLabel": "Interactive Clustering",
       "color": "#eca65f",
       "values": [3, 3, 1]
     },
     {
       "id": "metric-learning",
       "label": "Metric Learning",
+      "shortLabel": "Metric Learning",
       "color": "#5fb8a7",
       "values": [2, 2, 0]
     },
     {
       "id": "gnn",
       "label": "Graph Neural Networks",
+      "shortLabel": "GNN",
       "color": "#8a73c5",
       "values": [1, 3, 2]
     },
     {
+      "id": "semi-supervised",
+      "label": "Semi-Supervised Learning",
+      "shortLabel": "Semi-Supervised",
+      "color": "#a08dd2",
+      "values": [0, 3, 1]
+    },
+    {
       "id": "llm",
       "label": "Large Language Models",
+      "shortLabel": "LLM",
       "color": "#d768a7",
       "values": [0, 3, 1]
     },
     {
       "id": "data-pruning",
       "label": "Data Pruning",
+      "shortLabel": "Data Pruning",
       "color": "#84bf73",
       "values": [0, 2, 0]
     },
     {
+      "id": "model-consistency",
+      "label": "Model Consistency",
+      "shortLabel": "Model Consistency",
+      "color": "#a5cf88",
+      "values": [0, 3, 0]
+    },
+    {
       "id": "mixture-of-experts",
       "label": "Mixture of Experts",
+      "shortLabel": "Mixture of Experts",
       "color": "#d4a05f",
+      "values": [0, 0, 3]
+    },
+    {
+      "id": "building-energy",
+      "label": "Building Energy Prediction",
+      "shortLabel": "Energy Prediction",
+      "color": "#c78c4d",
+      "values": [0, 0, 3]
+    },
+    {
+      "id": "time-series",
+      "label": "Time-Series Forecasting",
+      "shortLabel": "Time-Series",
+      "color": "#efc078",
       "values": [0, 0, 2]
     }
   ]
