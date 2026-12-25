@@ -32,7 +32,11 @@
   }
 
   function renderLegend(themes) {
-    legend.replaceChildren();
+  if (!legend) {
+    return;
+  }
+
+  legend.replaceChildren();
 
     themes.forEach((theme) => {
       const item = document.createElement("span");
