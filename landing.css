@@ -693,3 +693,33 @@ button:focus-visible {
     gap: 18px;
   }
 }
+@media (max-width: 900px) {
+  .site-header .header-inner {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+
+  .site-header .main-nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 24px;
+    padding: 4px 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .site-header .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-header .main-nav a {
+    flex: 0 0 auto;
+    padding: 8px 0;
+    white-space: nowrap;
+  }
+}
