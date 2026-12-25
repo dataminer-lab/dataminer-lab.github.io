@@ -130,13 +130,13 @@
 
     const compact = availableWidth < 620;
     const width = availableWidth;
-    const height = compact ? 310 : 370;
-    const margin = {
-      top: 18,
-      right: compact ? 12 : 24,
-      bottom: 34,
-      left: compact ? 12 : 24
-    };
+   const height = compact ? 240 : 300;
+const margin = {
+  top: 14,
+  right: compact ? 12 : 24,
+  bottom: 30,
+  left: compact ? 12 : 24
+};
 
     const plotLeft = margin.left;
     const plotRight = width - margin.right;
@@ -273,7 +273,7 @@
       const label = createSvgElement("text", {
         class: "theme-river-year-tick",
         x,
-        y: 24,
+        y: 20,
         "text-anchor": "middle"
       });
 
