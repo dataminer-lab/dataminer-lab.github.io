@@ -126,13 +126,14 @@
 
     const compact = availableWidth < 620;
     const width = availableWidth;
-    const height = compact ? 310 : 380;
+    const height = compact ? 310 : 370;
     const margin = {
-      top: 24,
+      top: 18,
       right: compact ? 12 : 24,
-      bottom: 44,
+      bottom: 34,
       left: compact ? 12 : 24
     };
+
     const plotLeft = margin.left;
     const plotRight = width - margin.right;
     const plotTop = margin.top;
@@ -268,7 +269,7 @@
       const label = createSvgElement("text", {
         class: "theme-river-year-tick",
         x,
-        y: 28,
+        y: 24,
         "text-anchor": "middle"
       });
 
@@ -287,6 +288,157 @@
     });
 
     svg.append(guide);
+
+    const labelGroup = createSvgElement("g", {
+      class: "theme-river-labels",
+      "aria-hidden": "true"
+    });
+
+    const labelCandidates = layers
+      .map((layer, themeIndex) => {
+        const values = themes[themeIndex].values.map(Number);
+
+        const widestIndex = values.reduce(
+          (bestIndex, value, index) =>
+            value > values[bestIndex] ? index : bestIndex,
+          0
+        );
+
+        if ((values[widestIndex] || 0) <= 0) {
+          return null;
+        }
+
+        const band = layer[widestIndex];
+
+        return {
+          themeIndex,
+          widestIndex,
+          value: values[widestIndex],
+          anchorX: xScale(widestIndex),
+          anchorY: yScale((band.lower + band.upper) / 2),
+          label:
+            themes[themeIndex].shortLabel ||
+            themes[themeIndex].label,
+          color: themes[themeIndex].color
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.value - a.value)
+      .slice(0, compact ? 6 : themes.length)
+      .sort(
+        (a, b) =>
+          a.widestIndex - b.widestIndex ||
+          a.anchorY - b.anchorY
+      );
+
+    const labelHeight = compact ? 16 : 18;
+    const labelGap = 2;
+
+    for (let start = 0; start < labelCandidates.length; ) {
+      let end = start + 1;
+
+      while (
+        end < labelCandidates.length &&
+        labelCandidates[end].widestIndex ===
+          labelCandidates[start].widestIndex
+      ) {
+        end += 1;
+      }
+
+      const group = labelCandidates.slice(start, end);
+      let nextY = plotTop + labelHeight / 2;
+
+      group.forEach((label) => {
+        label.labelY = Math.max(label.anchorY, nextY);
+        nextY = label.labelY + labelHeight + labelGap;
+      });
+
+      const lowestY = plotBottom - labelHeight / 2;
+
+      if (group[group.length - 1].labelY > lowestY) {
+        const shift =
+          group[group.length - 1].labelY - lowestY;
+
+        group.forEach((label) => {
+          label.labelY -= shift;
+        });
+      }
+
+      const highestY = plotTop + labelHeight / 2;
+
+      if (group[0].labelY < highestY) {
+        const shift = highestY - group[0].labelY;
+
+        group.forEach((label) => {
+          label.labelY += shift;
+        });
+      }
+
+      start = end;
+    }
+
+    labelCandidates.forEach((label) => {
+      const fontSize = compact ? 9.5 : 10.5;
+      const approximateWidth = Math.max(
+        48,
+        label.label.length * fontSize * 0.58 + 18
+      );
+      const labelWidth = Math.min(
+        compact ? 120 : 190,
+        approximateWidth
+      );
+      const labelX = Math.max(
+        plotLeft + labelWidth / 2,
+        Math.min(
+          label.anchorX,
+          plotRight - labelWidth / 2
+        )
+      );
+
+      const leader = createSvgElement("line", {
+        class: "theme-river-label-leader",
+        x1: label.anchorX,
+        y1: label.anchorY,
+        x2: labelX,
+        y2: label.labelY
+      });
+
+      const dot = createSvgElement("circle", {
+        class: "theme-river-label-dot",
+        cx: label.anchorX,
+        cy: label.anchorY,
+        r: 2.7,
+        fill: label.color
+      });
+
+      const badge = createSvgElement("g", {
+        class: "theme-river-label",
+        transform:
+          `translate(${labelX.toFixed(2)} ${label.labelY.toFixed(2)})`
+      });
+
+      const background = createSvgElement("rect", {
+        x: (-labelWidth / 2).toFixed(2),
+        y: (-labelHeight / 2).toFixed(2),
+        width: labelWidth.toFixed(2),
+        height: labelHeight,
+        rx: labelHeight / 2
+      });
+
+      const text = createSvgElement("text", {
+        x: 0,
+        y: 0.5,
+        "text-anchor": "middle",
+        "dominant-baseline": "middle",
+        "font-size": fontSize
+      });
+
+      text.textContent = label.label;
+      badge.append(background, text);
+      labelGroup.append(leader, dot, badge);
+    });
+
+    svg.append(labelGroup);
 
     function hideTooltip() {
       tooltip.hidden = true;
