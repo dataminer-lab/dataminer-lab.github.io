@@ -3,8 +3,8 @@
   --focus-muted: #66707b;
   --focus-line: #dce0e3;
   --focus-surface: #ffffff;
-  margin: 12px 0 46px;
-  padding: 24px 28px 20px;
+  margin: 8px 0 34px;
+  padding: 20px 24px 16px;
   border-top: 1px solid var(--focus-line);
   border-bottom: 1px solid var(--focus-line);
   background: var(--focus-surface);
@@ -14,13 +14,13 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
 }
 
 .research-focus-eyebrow {
-  margin: 0 0 7px;
+  margin: 0 0 5px;
   color: #9e2f3b;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.16em;
 }
@@ -29,34 +29,34 @@
   margin: 0;
   color: var(--focus-ink);
   font-family: Georgia, "Songti SC", serif;
-  font-size: clamp(25px, 3vw, 34px);
+  font-size: clamp(24px, 2.8vw, 31px);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .research-focus-period {
   margin: 0;
   color: var(--focus-muted);
-  font-size: 14px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .research-focus-description {
   max-width: 720px;
-  margin: 13px 0 4px;
+  margin: 8px 0 0;
   color: var(--focus-muted);
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 .research-focus-chart-wrap {
   position: relative;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .research-focus-chart {
-  min-height: 325px;
+  min-height: 255px;
   overflow: hidden;
 }
 
@@ -69,7 +69,7 @@
 
 .research-focus-status {
   display: grid;
-  min-height: 325px;
+  min-height: 255px;
   place-items: center;
   margin: 0;
   color: var(--focus-muted);
@@ -79,7 +79,7 @@
 .theme-river-year-tick {
   fill: var(--focus-ink);
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -134,9 +134,9 @@
 .research-focus-tooltip {
   position: absolute;
   z-index: 2;
-  min-width: 190px;
-  max-width: 240px;
-  padding: 10px 12px;
+  min-width: 180px;
+  max-width: 230px;
+  padding: 9px 11px;
   border: 1px solid var(--focus-line);
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.97);
@@ -144,13 +144,13 @@
   color: var(--focus-ink);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.45;
   pointer-events: none;
 }
 
 .research-focus-tooltip strong {
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
   font-size: 13px;
 }
 
@@ -158,59 +158,31 @@
   color: var(--focus-muted);
 }
 
-.research-focus-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px 16px;
-  margin-top: 12px;
-  padding-top: 18px;
-  border-top: 1px solid #e8eaec;
-}
-
-.research-focus-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--focus-muted);
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-.research-focus-swatch {
-  width: 10px;
-  height: 10px;
-  flex: 0 0 10px;
-  border-radius: 50%;
-}
-
-.research-focus-note {
-  margin: 15px 0 0;
-  color: #7a838c;
-  font-size: 11px;
-  line-height: 1.6;
-}
-
 @media (max-width: 760px) {
   .research-focus {
-    margin-bottom: 38px;
-    padding: 20px 18px 18px;
+    margin-bottom: 28px;
+    padding: 16px 16px 14px;
   }
 
   .research-focus-header {
     align-items: flex-start;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .research-focus-description {
+    font-size: 12px;
   }
 
   .research-focus-chart {
-    min-height: 280px;
+    min-height: 220px;
   }
 
   .research-focus-status {
-    min-height: 280px;
+    min-height: 220px;
   }
 
-  .research-focus-legend {
-    gap: 8px 13px;
+  .theme-river-year-tick {
+    font-size: 11px;
   }
 }
